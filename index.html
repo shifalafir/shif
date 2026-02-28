@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SomDoctor - Professional Doctor Booking App</title>
+    <meta name="description"
+        content="Book appointments with top specialists easily with SomDoctor. Professional healthcare at your fingertips.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="app">
+        <!-- Splash Screen -->
+        <section id="splash-screen" class="screen active">
+            <div class="splash-content">
+                <div class="logo-container">
+                    <svg class="doctor-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path
+                            d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.3.3 0 1 0 .2.3" />
+                        <path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4" />
+                        <circle cx="9" cy="7" r="2" />
+                        <circle cx="15" cy="7" r="2" />
+                    </svg>
+                </div>
+                <h1 class="brand-name">SomDoctor</h1>
+            </div>
+            <div class="splash-bg-circles">
+                <div class="circle circle-1"></div>
+                <div class="circle circle-2"></div>
+                <div class="circle circle-3"></div>
+            </div>
+        </section>
+
+        <!-- Sign In Screen -->
+        <section id="signin-screen" class="screen">
+            <header class="screen-header">
+                <button class="back-btn" onclick="navigateTo('splash-screen')">
+                    <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="19" y1="12" x2="5" y2="12"></line>
+                        <polyline points="12 19 5 12 12 5"></polyline>
+                    </svg>
+                </button>
+                <span class="header-title">Let's Sign In</span>
+                <div class="header-placeholder"></div>
+            </header>
+            <main class="auth-container">
+                <h2 class="welcome-text">Welcome!</h2>
+                <form id="signin-form" class="auth-form">
+                    <div class="form-group">
+                        <input type="text" id="signin-name" placeholder="Name" required>
+                    </div>
+                    <div class="form-group">
+                        <div class="password-wrapper">
+                            <input type="password" id="signin-password" placeholder="Password" required>
+                            <button type="button" class="toggle-password">
+                                <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2"
+                                    fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <a href="#" class="forgot-password">Forgot Password</a>
+                    <button type="submit" class="btn primary-btn">Sign In</button>
+                </form>
+                <p class="auth-redirect">Don't have an account? <a href="#" onclick="navigateTo('signup-screen')">Sign
+                        Up</a></p>
+            </main>
+        </section>
+
+        <!-- Sign Up Screen -->
+        <section id="signup-screen" class="screen">
+            <header class="screen-header">
+                <button class="back-btn" onclick="navigateTo('signin-screen')">
+                    <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="19" y1="12" x2="5" y2="12"></line>
+                        <polyline points="12 19 5 12 12 5"></polyline>
+                    </svg>
+                </button>
+                <span class="header-title">Let's Sign Up</span>
+                <div class="header-placeholder"></div>
+            </header>
+            <main class="auth-container">
+                <h2 class="welcome-text">Create<br>Account!</h2>
+                <form id="signup-form" class="auth-form">
+                    <div class="form-group">
+                        <input type="text" id="signup-name" placeholder="Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="signup-email" placeholder="Email" required>
+                    </div>
+                    <div class="form-group">
+                        <div class="password-wrapper">
+                            <input type="password" id="signup-password" placeholder="Password" required>
+                            <button type="button" class="toggle-password">
+                                <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2"
+                                    fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn primary-btn">Sign Up</button>
+                </form>
+                <p class="auth-redirect">Already have an account? <a href="#" onclick="navigateTo('signin-screen')">Sign
+                        In</a></p>
+            </main>
+        </section>
+
+        <!-- Categories Screen -->
+        <section id="categories-screen" class="screen">
+            <header class="screen-header">
+                <button class="back-btn" onclick="navigateTo('signin-screen')">
+                    <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="19" y1="12" x2="5" y2="12"></line>
+                        <polyline points="12 19 5 12 12 5"></polyline>
+                    </svg>
+                </button>
+                <span class="header-title">Departments /Categories</span>
+                <div class="header-placeholder"></div>
+            </header>
+            <main class="categories-container">
+                <h2 class="section-title">What do you want to<br>Consult you like</h2>
+                <div class="categories-grid">
+                    <div class="category-card" data-category="Pediatric Care">
+                        <div class="category-icon-bg pediatric">
+                            <img src="https://images.unsplash.com/photo-1628157588553-5eeea00af15c?auto=format&fit=crop&q=80&w=200&h=200"
+                                alt="Pediatric Care">
+                        </div>
+                        <span class="category-name">PEDIATRIC CARE</span>
+                    </div>
+                    <div class="category-card" data-category="Urology">
+                        <div class="category-icon-bg urology">
+                            <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&q=80&w=200&h=200"
+                                alt="Urology">
+                        </div>
+                        <span class="category-name">UROLOGY</span>
+                    </div>
+                    <div class="category-card" data-category="Infectious Diseases">
+                        <div class="category-icon-bg infectious">
+                            <img src="https://images.unsplash.com/photo-1584036561566-baf8f5f1b144?auto=format&fit=crop&q=80&w=200&h=200"
+                                alt="Infectious Diseases">
+                        </div>
+                        <span class="category-name">INFECTIOUS DISEASES</span>
+                    </div>
+                    <div class="category-card" data-category="ENT">
+                        <div class="category-icon-bg ent">
+                            <img src="https://images.unsplash.com/photo-1551884170-09fb70a3a2ed?auto=format&fit=crop&q=80&w=200&h=200"
+                                alt="E.N.T">
+                        </div>
+                        <span class="category-name">E.N.T</span>
+                    </div>
+                    <div class="category-card" data-category="Dermatology">
+                        <div class="category-icon-bg dermatology">
+                            <img src="https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&q=80&w=200&h=200"
+                                alt="Dermatology">
+                        </div>
+                        <span class="category-name">DERMATOLOGY</span>
+                    </div>
+                </div>
+                <button class="btn primary-btn continue-btn" onclick="navigateTo('doctors-screen')">Continue</button>
+            </main>
+        </section>
+
+        <!-- Doctors Screen -->
+        <section id="doctors-screen" class="screen">
+            <header class="screen-header">
+                <button class="back-btn" onclick="navigateTo('categories-screen')">
+                    <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="19" y1="12" x2="5" y2="12"></line>
+                        <polyline points="12 19 5 12 12 5"></polyline>
+                    </svg>
+                </button>
+                <div class="select-wrapper">
+                    <span class="header-title">Select Aria</span>
+                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                </div>
+                <div class="header-placeholder"></div>
+            </header>
+            <main class="doctors-container">
+                <div class="search-bar-container">
+                    <div class="search-input-wrapper">
+                        <svg class="search-icon" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor"
+                            stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <input type="text" placeholder="Search" id="doctor-search">
+                    </div>
+                    <button class="filter-btn">
+                        <svg viewBox="0 0 24 24" width="20" height="20" stroke="#fff" stroke-width="2" fill="none"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="4" y1="21" x2="4" y2="14"></line>
+                            <line x1="4" y1="10" x2="4" y2="3"></line>
+                            <line x1="12" y1="21" x2="12" y2="12"></line>
+                            <line x1="12" y1="8" x2="12" y2="3"></line>
+                            <line x1="20" y1="21" x2="20" y2="16"></line>
+                            <line x1="20" y1="12" x2="20" y2="3"></line>
+                            <line x1="1" y1="14" x2="7" y2="14"></line>
+                            <line x1="9" y1="8" x2="15" y2="8"></line>
+                            <line x1="17" y1="16" x2="23" y2="16"></line>
+                        </svg>
+                    </button>
+                </div>
+
+                <h3 class="specialist-title">Specialist</h3>
+                <div class="doctors-list" id="doctors-list">
+                    <!-- Doctor cards will be injected here -->
+                </div>
+            </main>
+
+            <!-- Bottom Navigation -->
+            <nav class="bottom-nav">
+                <a href="#" class="nav-item active">
+                    <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                    </svg>
+                </a>
+                <a href="#" class="nav-item">
+                    <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+                    </svg>
+                </a>
+                <a href="#" class="nav-item">
+                    <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                    </svg>
+                </a>
+                <a href="#" class="nav-item">
+                    <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="14" width="7" height="7"></rect>
+                        <rect x="3" y="14" width="7" height="7"></rect>
+                    </svg>
+                </a>
+            </nav>
+        </section>
+
+        <!-- Notifications Screen -->
+        <section id="notifications-screen" class="screen">
+            <header class="screen-header">
+                <button class="back-btn" onclick="navigateTo('doctors-screen')">
+                    <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="19" y1="12" x2="5" y2="12"></line>
+                        <polyline points="12 19 5 12 12 5"></polyline>
+                    </svg>
+                </button>
+                <span class="header-title">Notification</span>
+                <div class="header-placeholder"></div>
+            </header>
+            <main class="notifications-container">
+                <div id="notifications-list">
+                    <!-- Notifications will be injected here -->
+                </div>
+            </main>
+            <!-- Bottom Navigation -->
+            <nav class="bottom-nav">
+                <a href="#" class="nav-item" onclick="navigateTo('doctors-screen')">
+                    <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                    </svg>
+                </a>
+                <a href="#" class="nav-item">
+                    <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+                    </svg>
+                </a>
+                <a href="#" class="nav-item active">
+                    <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                    </svg>
+                </a>
+                <a href="#" class="nav-item">
+                    <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="14" width="7" height="7"></rect>
+                        <rect x="3" y="14" width="7" height="7"></rect>
+                    </svg>
+                </a>
+            </nav>
+        </section>
+
+        <!-- Doctor Detail Screen -->
+        <section id="doctor-detail-screen" class="screen">
+            <div class="detail-header-bg">
+                <header class="screen-header transparent">
+                    <button class="back-btn white" onclick="navigateTo('doctors-screen')">
+                        <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2"
+                            fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="19" y1="12" x2="5" y2="12"></line>
+                            <polyline points="12 19 5 12 12 5"></polyline>
+                        </svg>
+                    </button>
+                    <span class="header-title white">Doctor Detail</span>
+                    <div class="header-placeholder"></div>
+                </header>
+                <div class="doctor-profile-hero">
+                    <div class="hero-img-container">
+                        <img id="detail-img" src="" alt="Doctor">
+                    </div>
+                    <div class="stats-row">
+                        <div class="stat-item">
+                            <div class="stat-icon-circle blue">
+                                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                                    <path
+                                        d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                                </svg>
+                            </div>
+                            <span class="stat-value">150+</span>
+                            <span class="stat-label">Patient</span>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-icon-circle cyan">
+                                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                                    <path
+                                        d="M5 16L3 5L8.5 10L12 4L15.5 10L21 5L19 16H5M19 19C19 19.6 18.6 20 18 20H6C5.4 20 5 19.6 5 19V18H19V19Z" />
+                                </svg>
+                            </div>
+                            <span class="stat-value">10 years</span>
+                            <span class="stat-label">Experience</span>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-icon-circle yellow">
+                                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                                    <path
+                                        d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 8.19 8.63 1 9.24l5.46 4.73L4.82 21z" />
+                                </svg>
+                            </div>
+                            <span class="stat-value">4.9</span>
+                            <span class="stat-label">Rating</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <main class="detail-content">
+                <div class="detail-info">
+                    <h2 id="detail-name" class="doctor-name-large">Dr. Kawsar Ahmed</h2>
+                    <p id="detail-specialty" class="doctor-specialty-large">Cardiologist- Cumilla Madical Collage</p>
+                    <div class="rating-stars">
+                        ★★★★★
+                    </div>
+                </div>
+                <div class="about-section">
+                    <h3 class="section-subtitle">About Doctor</h3>
+                    <p id="detail-about" class="about-text">
+                        Dr. Kawsar Ahmed is the top most Cardiologist specialist in Cumilla Medical Collage Hospital At
+                        Cumilla. He achived several awards foe his wonderful confriution in his own field. He is
+                        avaliable for privet consulatation.
+                    </p>
+                </div>
+                <div class="reviews-section">
+                    <div class="reviews-header">
+                        <h3 class="section-subtitle">Recent comments</h3>
+                        <span class="review-time">2 Hour Ago</span>
+                    </div>
+                    <div class="review-card">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=100&h=100"
+                            alt="Reviewer" class="reviewer-img">
+                        <div class="review-details">
+                            <div class="review-stars">★★★★★</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="sticky-footer">
+                    <button class="btn primary-btn" onclick="navigateTo('booking-screen')">Get Appointment</button>
+                </div>
+            </main>
+        </section>
+
+        <!-- Booking Screen -->
+        <section id="booking-screen" class="screen">
+            <header class="screen-header">
+                <button class="back-btn" onclick="navigateTo('doctor-detail-screen')">
+                    <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="19" y1="12" x2="5" y2="12"></line>
+                        <polyline points="12 19 5 12 12 5"></polyline>
+                    </svg>
+                </button>
+                <span class="header-title">Doctor Detail</span>
+                <div class="header-placeholder"></div>
+            </header>
+            <main class="booking-container">
+                <h3 class="month-title">February</h3>
+                <div class="calendar-row" id="calendar-days">
+                    <!-- Calendar days will be injected here -->
+                </div>
+
+                <div class="slots-section">
+                    <h4 class="slots-title">Morning Slots</h4>
+                    <div class="slots-grid" id="morning-slots">
+                        <!-- Morning slots here -->
+                    </div>
+
+                    <h4 class="slots-title">Afternoon Slots</h4>
+                    <div class="slots-grid" id="afternoon-slots">
+                        <!-- Afternoon slots here -->
+                    </div>
+                </div>
+
+                <div class="fees-section">
+                    <h4 class="slots-title">Fees Information</h4>
+                    <div class="fee-card">
+                        <div class="fee-icon-bg"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor"
+                                stroke-width="2" fill="none">
+                                <path
+                                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                            </svg></div>
+                        <div class="fee-info">
+                            <h5>Voice Call</h5>
+                            <p>Can make a voice call with doctor</p>
+                        </div>
+                        <span class="fee-amount">$10</span>
+                    </div>
+                    <div class="fee-card">
+                        <div class="fee-icon-bg"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor"
+                                stroke-width="2" fill="none">
+                                <path d="M23 7l-7 5 7 5V7z"></path>
+                                <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+                            </svg></div>
+                        <div class="fee-info">
+                            <h5>Video Call</h5>
+                            <p>Can make a video call with doctor</p>
+                        </div>
+                        <span class="fee-amount">$20</span>
+                    </div>
+                </div>
+
+                <button class="btn primary-btn" onclick="navigateTo('payment-screen')">Request For Appointment</button>
+            </main>
+        </section>
+
+        <!-- Success Screen -->
+        <section id="success-screen" class="screen">
+            <main class="success-container">
+                <div class="success-icon-wrapper">
+                    <svg viewBox="0 0 24 24" class="success-thumb" fill="none" stroke="currentColor" stroke-width="2">
+                        <path
+                            d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3">
+                        </path>
+                    </svg>
+                </div>
+                <h2 class="success-title">Thanks You!<br>Your Appointment Created.</h2>
+                <p class="success-msg">You booked an appointment with dr. Kawsar Ahmed on sep 21, at 10:00 am</p>
+                <button class="btn primary-btn" onclick="navigateTo('doctors-screen')">Request For Appointment</button>
+            </main>
+        </section>
+
+        <!-- Filter Modal -->
+        <div id="filter-modal" class="modal-overlay">
+            <div class="modal-content">
+                <div class="modal-drag-bar"></div>
+                <h3 class="modal-title">Categori</h3>
+                <div class="chip-grid">
+                    <span class="chip">Dermatology</span>
+                    <span class="chip active">Cardiologist</span>
+                    <span class="chip">Pediatrics</span>
+                    <span class="chip">Ophthalmology</span>
+                </div>
+                <h3 class="modal-title">Time</h3>
+                <div class="chip-grid">
+                    <span class="chip">10:00 AM</span>
+                    <span class="chip">10:30 AM</span>
+                    <span class="chip">09:30 AM</span>
+                    <span class="chip">11:00 AM</span>
+                    <span class="chip active">10:45 AM</span>
+                </div>
+                <button class="btn primary-btn modal-apply-btn" id="apply-filters">Apply Filters</button>
+                <button class="btn text-btn" id="clear-filters">Clear Filters</button>
+            </div>
+        </div>
+        <!-- Payment Screen -->
+        <section id="payment-screen" class="screen">
+            <header class="screen-header">
+                <button class="back-btn" onclick="navigateTo('booking-screen')">
+                    <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="19" y1="12" x2="5" y2="12"></line>
+                        <polyline points="12 19 5 12 12 5"></polyline>
+                    </svg>
+                </button>
+                <span class="header-title">Payment</span>
+                <div class="header-placeholder"></div>
+            </header>
+            <main class="payment-container">
+                <div class="doctor-payment-card" id="payment-doctor-info">
+                    <!-- Injected here -->
+                </div>
+
+                <div class="payment-methods">
+                    <div class="payment-option active">
+                        <div class="payment-brand">
+                            <div class="brand-logo mc"></div>
+                            <span>Credit Card</span>
+                        </div>
+                        <div class="radio-btn">
+                            <div class="radio-inner"></div>
+                        </div>
+                    </div>
+                    <div class="payment-option">
+                        <div class="payment-brand">
+                            <div class="brand-logo gpay"></div>
+                            <span>Google Pay</span>
+                        </div>
+                        <div class="radio-btn"></div>
+                    </div>
+                    <div class="payment-option">
+                        <div class="payment-brand">
+                            <div class="brand-logo apay"></div>
+                            <span>Apple Pay</span>
+                        </div>
+                        <div class="radio-btn"></div>
+                    </div>
+                    <div class="payment-option">
+                        <div class="payment-brand">
+                            <div class="brand-logo paypal"></div>
+                            <span>Paypal</span>
+                        </div>
+                        <div class="radio-btn"></div>
+                    </div>
+                </div>
+
+                <button class="btn primary-btn sticky-btn" onclick="navigateTo('chat-screen')">Payment</button>
+            </main>
+        </section>
+
+        <!-- Chat Screen -->
+        <section id="chat-screen" class="screen">
+            <header class="chat-header">
+                <div class="chat-header-left">
+                    <button class="back-btn" onclick="navigateTo('doctors-screen')">
+                        <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2"
+                            fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="19" y1="12" x2="5" y2="12"></line>
+                            <polyline points="12 19 5 12 12 5"></polyline>
+                        </svg>
+                    </button>
+                    <div class="chat-user">
+                        <img id="chat-doctor-img" src="" alt="Doctor">
+                        <div class="chat-user-info">
+                            <h4 id="chat-doctor-name">Dr. Kawsar</h4>
+                            <span class="online-label">Online</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="chat-header-actions">
+                    <button class="chat-action-btn" onclick="navigateTo('incoming-call-screen')">
+                        <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2"
+                            fill="none">
+                            <path
+                                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                        </svg>
+                    </button>
+                    <button class="chat-action-btn" onclick="navigateTo('video-call-screen')">
+                        <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2"
+                            fill="none">
+                            <path d="M23 7l-7 5 7 5V7z"></path>
+                            <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+                        </svg>
+                    </button>
+                </div>
+            </header>
+            <main class="chat-messages">
+                <div class="chat-date">Yesterday</div>
+
+                <div class="msg-received">
+                    <img class="msg-avatar" src="" alt="Dr. Kawsar">
+                    <div class="msg-bubble">
+                        Hi Kawsar, I am cardio patient. I need your help imidiatly.
+                    </div>
+                    <span class="msg-time">18:27</span>
+                </div>
+
+                <div class="msg-sent">
+                    <div class="msg-bubble voice">
+                        <button class="play-btn">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                            </svg>
+                        </button>
+                        <div class="waveform">
+                            <div class="bar" style="height: 10px;"></div>
+                            <div class="bar" style="height: 15px;"></div>
+                            <div class="bar" style="height: 20px;"></div>
+                            <div class="bar" style="height: 25px;"></div>
+                            <div class="bar" style="height: 20px;"></div>
+                            <div class="bar" style="height: 25px;"></div>
+                            <div class="bar" style="height: 15px;"></div>
+                            <div class="bar" style="height: 10px;"></div>
+                        </div>
+                        <span class="voice-duration">0:37</span>
+                    </div>
+                    <img class="msg-avatar user"
+                        src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&q=80&w=100&h=100"
+                        alt="User">
+                </div>
+
+                <div class="msg-received">
+                    <img class="msg-avatar" src="" alt="Dr. Kawsar">
+                    <div class="msg-bubble">
+                        Hi Kawsar, I am cardio patient. I need your help imidiatly.
+                    </div>
+                    <span class="msg-time">18:27</span>
+                </div>
+
+                <div class="msg-sent">
+                    <div class="msg-bubble primary">
+                        Hi, don’t worry! I am here. Let me know your situation now.
+                    </div>
+                    <img class="msg-avatar user"
+                        src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&q=80&w=100&h=100"
+                        alt="User">
+                    <span class="msg-time">18:27</span>
+                </div>
+
+                <div class="typing-indicator">
+                    <img class="msg-avatar" src="" alt="Dr. Kawsar">
+                    <span>Dr. Kawsar is typing....</span>
+                </div>
+            </main>
+            <footer class="chat-input-area">
+                <div class="input-wrapper">
+                    <input type="text" placeholder="Type a message">
+                    <div class="input-actions">
+                        <button class="attach-btn"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor"
+                                stroke-width="2" fill="none">
+                                <path
+                                    d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48" />
+                            </svg></button>
+                        <button class="mic-btn"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor"
+                                stroke-width="2" fill="none">
+                                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                                <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                                <line x1="12" y1="19" x2="12" y2="23"></line>
+                                <line x1="8" y1="23" x2="16" y2="23"></line>
+                            </svg></button>
+                    </div>
+                </div>
+            </footer>
+        </section>
+
+        <!-- Incoming Call Screen -->
+        <section id="incoming-call-screen" class="screen">
+            <header class="call-header">
+                <button class="back-btn" onclick="navigateTo('chat-screen')">
+                    <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="19" y1="12" x2="5" y2="12"></line>
+                        <polyline points="12 19 5 12 12 5"></polyline>
+                    </svg>
+                </button>
+                <span class="header-title">Incoming Call</span>
+                <div class="header-placeholder"></div>
+            </header>
+            <main class="call-container">
+                <div class="ripple-container">
+                    <div class="ripple ripple-1"></div>
+                    <div class="ripple ripple-2"></div>
+                    <div class="ripple ripple-3"></div>
+                    <div class="call-avatar-main"></div>
+                </div>
+                <div class="call-info">
+                    <p class="status">Calling ..</p>
+                    <h2 class="caller-name">Customer</h2>
+                </div>
+            </main>
+            <footer class="call-footer">
+                <button class="call-tool blue"><svg viewBox="0 0 24 24" width="24" height="24" fill="white">
+                        <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                        <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                        <line x1="12" y1="19" x2="12" y2="23"></line>
+                        <line x1="8" y1="23" x2="16" y2="23"></line>
+                    </svg></button>
+                <button class="call-tool red" onclick="navigateTo('chat-screen')"><svg viewBox="0 0 24 24" width="24"
+                        height="24" fill="white">
+                        <path
+                            d="M22.73 12.35a2 2 0 0 0-1.97-1.35H3.24a2 2 0 0 0-1.97 1.35c-.21.65.1 1.34.69 1.6l3.35 1.49a2 2 0 0 0 2.12-.35l1.9-1.9c1.1.2 2.22.3 3.32.3s2.21-.1 3.32-.3l1.9 1.9c.45.45 1.1.58 1.68.35L22.04 14c.59-.26.9-.95.69-1.65z" />
+                    </svg></button>
+                <button class="call-tool blue"><svg viewBox="0 0 24 24" width="24" height="24" fill="white">
+                        <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                    </svg></button>
+            </footer>
+        </section>
+
+        <!-- Video Call Screen -->
+        <section id="video-call-screen" class="screen full-screen">
+            <div class="video-bg">
+                <img id="video-doctor-img" src="" alt="Doctor">
+            </div>
+            <div class="video-pip">
+                <img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&q=80&w=150&h=200"
+                    alt="User">
+            </div>
+            <div class="video-header">
+                <button class="back-btn blur" onclick="navigateTo('chat-screen')">
+                    <svg viewBox="0 0 24 24" width="24" height="24" stroke="white" stroke-width="2" fill="none">
+                        <line x1="19" y1="12" x2="5" y2="12"></line>
+                        <polyline points="12 19 5 12 12 5"></polyline>
+                    </svg>
+                </button>
+            </div>
+            <div class="video-info">
+                <p class="time">15:18</p>
+                <h3 class="name">Customer</h3>
+            </div>
+            <footer class="call-footer floating">
+                <button class="call-tool blur"><svg viewBox="0 0 24 24" width="24" height="24" fill="white">
+                        <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                        <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                        <line x1="12" y1="19" x2="12" y2="23"></line>
+                        <line x1="8" y1="23" x2="16" y2="23"></line>
+                    </svg></button>
+                <button class="call-tool red" onclick="navigateTo('chat-screen')"><svg viewBox="0 0 24 24" width="24"
+                        height="24" fill="white">
+                        <path
+                            d="M22.73 12.35a2 2 0 0 0-1.97-1.35H3.24a2 2 0 0 0-1.97 1.35c-.21.65.1 1.34.69 1.6l3.35 1.49a2 2 0 0 0 2.12-.35l1.9-1.9c1.1.2 2.22.3 3.32.3s2.21-.1 3.32-.3l1.9 1.9c.45.45 1.1.58 1.68.35L22.04 14c.59-.26.9-.95.69-1.65z" />
+                    </svg></button>
+                <button class="call-tool blur"><svg viewBox="0 0 24 24" width="24" height="24" fill="white">
+                        <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                    </svg></button>
+            </footer>
+        </section>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
